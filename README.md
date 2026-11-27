@@ -14,7 +14,7 @@ src/
   datos/         GestorBD (JDBC + SQLite, try-with-resources)
   Main.java      Arma las piezas y abre la ventana
 test/            PruebasLogica.java (pruebas sin JUnit)
-docs/            Diagrama de clases (PNG y código Mermaid)
+docs/            Informe (Informe_POO_II.docx) y diagrama de clases (PNG y código Mermaid)
 lib/             Aquí va el jar del driver de SQLite
 ```
 
