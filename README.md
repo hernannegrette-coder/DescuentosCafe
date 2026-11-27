@@ -15,22 +15,27 @@ src/
   Main.java      Arma las piezas y abre la ventana
 test/            PruebasLogica.java (pruebas sin JUnit)
 docs/            Informe (Informe_POO_II.docx) y diagrama de clases (PNG y código Mermaid)
-lib/             Aquí va el jar del driver de SQLite
+lib/             Driver sqlite-jdbc (jar)
+ejecutar.sh / .bat   Compilan y abren la aplicación
 ```
 
 ## Cómo ejecutarlo
 
-1. Descarga el driver `sqlite-jdbc` (archivo `.jar`) desde Maven Central o desde los releases de GitHub de xerial/sqlite-jdbc y guárdalo en la carpeta `lib/`.
-2. Compila:
-   - Linux / macOS: `javac -d out $(find src -name "*.java")`
-   - Windows (cmd): `dir /s /b src\*.java > fuentes.txt` y luego `javac -d out @fuentes.txt`
-3. Ejecuta:
-   - Linux / macOS: `java -cp "out:lib/*" Main`
-   - Windows: `java -cp "out;lib/*" Main`
+El driver de SQLite (`lib/sqlite-jdbc.jar`) ya viene incluido. Hace falta tener instalado el JDK 17 o superior.
 
-En IntelliJ: abre la carpeta, marca `src` como *Sources Root* y agrega el jar de `lib/` en *Project Structure > Libraries*.
+- **Linux / macOS:** `./ejecutar.sh`
+- **Windows:** doble clic en `ejecutar.bat`
 
-Si el jar no está, la app abre igual y el JTextArea muestra un mensaje de error de conexión. El cálculo de descuentos funciona sin base de datos.
+Los scripts compilan el código y abren la ventana. Para hacerlo a mano:
+
+```
+javac -encoding UTF-8 -d out $(find src -name "*.java")
+java -cp "out:lib/*" Main          (en Windows: "out;lib/*")
+```
+
+En IntelliJ IDEA: abre la carpeta, marca `src` como *Sources Root*, agrega `lib/sqlite-jdbc.jar` en *Project Structure > Libraries* y ejecuta `Main`. En NetBeans o Eclipse, agrega el mismo jar a las librerías del proyecto.
+
+Al abrir, el `JTextArea` muestra "Conexión exitosa a la base de datos (SQLite ...)" y se crea el archivo `descuentos.db`. Si el jar no está en el classpath, la app abre igual y muestra un mensaje de error de conexión; el cálculo de descuentos funciona sin base de datos.
 
 ## Pruebas
 
