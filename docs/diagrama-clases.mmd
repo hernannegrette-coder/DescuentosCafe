@@ -1,0 +1,71 @@
+classDiagram
+    direction TB
+
+    class Producto {
+        <<abstract>>
+        -String nombre
+        -double precio
+        +getNombre() String
+        +getPrecio() double
+        +getCategoria()* String
+        +descripcion() String
+    }
+    class Bebida {
+        -String tamano
+        +getCategoria() String
+        +descripcion() String
+    }
+    class Comida {
+        -boolean vegetariana
+        +getCategoria() String
+        +descripcion() String
+    }
+    class Pedido {
+        -List~Producto~ productos
+        +agregar(Producto)
+        +getTotal() double
+    }
+    class ReglaDescuento {
+        <<interface>>
+        +getNombre() String
+        +calcularDescuento(double) double
+        +aplicar(double) double
+    }
+    class CalculoDescuento {
+        <<interface funcional>>
+        +calcular(double) double
+    }
+    class ReglaPorMonto {
+        -String nombre
+        -CalculoDescuento calculo
+        +reglaEstandar() ReglaPorMonto
+        +calcularDescuento(double) double
+    }
+    class ServicioDescuento {
+        -List~ReglaDescuento~ reglas
+        +agregarRegla(ReglaDescuento)
+        +calcular(double) Resultado
+    }
+    class ControladorDescuentos {
+        +calcular(String) String
+        +verificarConexion() String
+    }
+    class GestorBD {
+        -String url
+        +probarConexion() String
+    }
+    class VentanaDescuentos {
+        -JTextField campoMonto
+        -JButton botonCalcular
+        -JTextArea areaResultado
+    }
+
+    Producto <|-- Bebida
+    Producto <|-- Comida
+    Pedido o-- Producto
+    ReglaDescuento <|.. ReglaPorMonto
+    ReglaPorMonto --> CalculoDescuento : usa lambda
+    ServicioDescuento o-- ReglaDescuento
+    ControladorDescuentos --> ServicioDescuento
+    ControladorDescuentos --> GestorBD
+    VentanaDescuentos --> ControladorDescuentos

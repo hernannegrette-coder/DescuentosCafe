@@ -1,0 +1,83 @@
+# Calculadora de descuentos para una cafetería
+
+Proyecto integrador de Programación Orientada a Objetos II (Unidades I, II y III).
+La app recibe el monto de una compra, aplica una regla de descuento y muestra el total final en una ventana Swing. Al abrirse, intenta conectarse a una base SQLite local y muestra el resultado en pantalla.
+
+## Estructura
+
+```
+src/
+  modelo/        Producto (abstracta), Bebida, Comida, Pedido, ReglaDescuento (interfaz)
+  logica/        CalculoDescuento (interfaz funcional), ReglaPorMonto (lambda), ServicioDescuento
+  controlador/   ControladorDescuentos (valida la entrada y arma el mensaje)
+  vista/         VentanaDescuentos (JFrame, JPanel, JTextField, JButton, JTextArea)
+  datos/         GestorBD (JDBC + SQLite, try-with-resources)
+  Main.java      Arma las piezas y abre la ventana
+test/            PruebasLogica.java (pruebas sin JUnit)
+docs/            Diagrama de clases (PNG y código Mermaid)
+lib/             Aquí va el jar del driver de SQLite
+```
+
+## Cómo ejecutarlo
+
+1. Descarga el driver `sqlite-jdbc` (archivo `.jar`) desde Maven Central o desde los releases de GitHub de xerial/sqlite-jdbc y guárdalo en la carpeta `lib/`.
+2. Compila:
+   - Linux / macOS: `javac -d out $(find src -name "*.java")`
+   - Windows (cmd): `dir /s /b src\*.java > fuentes.txt` y luego `javac -d out @fuentes.txt`
+3. Ejecuta:
+   - Linux / macOS: `java -cp "out:lib/*" Main`
+   - Windows: `java -cp "out;lib/*" Main`
+
+En IntelliJ: abre la carpeta, marca `src` como *Sources Root* y agrega el jar de `lib/` en *Project Structure > Libraries*.
+
+Si el jar no está, la app abre igual y el JTextArea muestra un mensaje de error de conexión. El cálculo de descuentos funciona sin base de datos.
+
+## Pruebas
+
+```
+javac -d out $(find src test -name "*.java")
+java -cp out PruebasLogica
+```
+
+## Diagrama de clases
+
+![Diagrama de clases](docs/diagrama-clases.png)
+
+## Dónde se cumple cada requisito
+
+| Requisito | Dónde |
+|---|---|
+| Producto como clase base, Bebida y Comida heredan (herencia y polimorfismo) | `modelo/Producto`, `Bebida`, `Comida` (`getCategoria()` y `descripcion()` se sobrescriben) |
+| ReglaDescuento como interfaz | `modelo/ReglaDescuento` |
+| Abierto/cerrado: reglas nuevas sin tocar el código existente | `ServicioDescuento` solo conoce la interfaz; se agrega una regla con `agregarRegla(...)` |
+| Bajo acoplamiento entre lógica y vista | La vista solo habla con `ControladorDescuentos`; la lógica no importa nada de Swing |
+| Interfaz funcional y lambda (>$10 → 15 %, si no 0 %) | `logica/CalculoDescuento` y `ReglaPorMonto.reglaEstandar()` |
+| GUI con JFrame, JPanel, JTextField, JButton y JTextArea | `vista/VentanaDescuentos` |
+| ActionListener: leer monto, aplicar lambda, mostrar total | `VentanaDescuentos.alCalcular()` |
+| Conexión JDBC con try-catch de SQLException y try-with-resources | `datos/GestorBD.probarConexion()` |
+| Error de conexión visible en el JTextArea | `VentanaDescuentos` muestra lo que devuelve `verificarConexion()` |
+
+## Git
+
+Historial del proyecto:
+
+1. Estructura inicial y modelo POO
+2. Lógica de descuento con interfaz funcional y lambda
+3. GUI con Swing y controlador MVC
+4. Conexión JDBC a SQLite con try-with-resources
+5. README y diagrama de clases
+
+Para subirlo a la nube:
+
+```
+git remote add origin https://github.com/TU_USUARIO/DescuentosCafe.git
+git push -u origin main
+```
+
+Los commits quedaron con un autor de relleno. Para poner el tuyo antes de subir:
+
+```
+git config user.name "Tu nombre"
+git config user.email "tu_correo@ejemplo.com"
+git rebase --root --exec "git commit --amend --reset-author --no-edit"
+```
