@@ -1,4 +1,5 @@
 import controlador.ControladorDescuentos;
+import datos.GestorBD;
 import javax.swing.SwingUtilities;
 import logica.ReglaPorMonto;
 import logica.ServicioDescuento;
@@ -11,7 +12,7 @@ public class Main {
         ServicioDescuento servicio = new ServicioDescuento();
         servicio.agregarRegla(ReglaPorMonto.reglaEstandar());
 
-        ControladorDescuentos controlador = new ControladorDescuentos(servicio);
+        ControladorDescuentos controlador = new ControladorDescuentos(servicio, GestorBD.local());
 
         // Swing debe crearse en el hilo de eventos
         SwingUtilities.invokeLater(() -> new VentanaDescuentos(controlador).setVisible(true));

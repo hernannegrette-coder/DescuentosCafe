@@ -1,5 +1,6 @@
 package controlador;
 
+import datos.GestorBD;
 import java.util.Locale;
 import logica.ServicioDescuento;
 
@@ -11,9 +12,16 @@ import logica.ServicioDescuento;
 public class ControladorDescuentos {
 
     private final ServicioDescuento servicio;
+    private final GestorBD baseDatos;
 
-    public ControladorDescuentos(ServicioDescuento servicio) {
+    public ControladorDescuentos(ServicioDescuento servicio, GestorBD baseDatos) {
         this.servicio = servicio;
+        this.baseDatos = baseDatos;
+    }
+
+    /** Mensaje del intento de conexión a la base de datos (éxito o error claro). */
+    public String verificarConexion() {
+        return baseDatos.probarConexion();
     }
 
     /** Mensaje con el resultado, o con el error si el monto no es válido. */

@@ -55,6 +55,8 @@ public class VentanaDescuentos extends JFrame {
         setContentPane(panelPrincipal);
         pack();
         setLocationRelativeTo(null);
+        // Al iniciar, se intenta la conexión y se muestra el resultado en el JTextArea
+        areaResultado.append(controlador.verificarConexion() + "\n");
         areaResultado.append("Escribe el monto de la compra y presiona \"Calcular Descuento\".\n");
     }
 
