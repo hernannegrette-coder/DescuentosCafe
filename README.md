@@ -14,7 +14,7 @@ src/
   datos/         GestorBD (JDBC + SQLite, try-with-resources)
   Main.java      Arma las piezas y abre la ventana
 test/            PruebasLogica.java (pruebas sin JUnit)
-docs/            Informe (Informe_POO_II.docx) y diagrama de clases (PNG y código Mermaid)
+docs/            Informe Proyecto Integrador.pdf y diagrama de clases (SVG y código Mermaid)
 lib/             Driver sqlite-jdbc (jar)
 ejecutar.sh / .bat   Compilan y abren la aplicación
 ```
@@ -46,7 +46,7 @@ java -cp out PruebasLogica
 
 ## Diagrama de clases
 
-![Diagrama de clases](docs/diagrama-clases.png)
+![Diagrama de clases](docs/Diagrama%20de%20clases%20del%20proyecto.svg)
 
 ## Dónde se cumple cada requisito
 
